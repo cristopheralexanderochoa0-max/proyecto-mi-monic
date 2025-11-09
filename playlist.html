@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestra Playlist</title>
+  <link rel="stylesheet" href="MENU.CSS">
+</head>
+<!-- NAV BAR -->
+<nav id="nav" class="neon-nav">
+  <input type="checkbox" id="nav-toggle" class="nav-toggle">
+  <label for="nav-toggle" class="nav-toggle-label">
+    <span></span>
+    <span></span>
+    <span></span>
+  </label>
+
+  <div class="nav-brand">
+    <a href="portada.html" class="brand">ALE <span class="amp">&</span> MONIC</a>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="portada.html">Portada</a></li>         <!-- en portada apunta a sí misma -->
+    <li><a href="index.html#hero">2025</a></li>        <!-- ajusta el #id si usas otro -->
+    <li><a href="index.html#gallery">2026</a></li>
+    <li><a href="index.html#message">2027</a></li>
+    <li><a href="#contact">2028</a></li>            <!-- puedes crear sección #contact -->
+  </ul>
+</nav>
+<body class="playlist-page">
+
+  <h1>🎶 Nuestra Playlist 💞</h1>
+  <p>Cada canción tiene un pedacito de nuestra historia ❤️</p>
+
+  <div class="player-container">
+    <!-- Incrusta tu playlist de Spotify aquí -->
+    <iframe 
+      style="border-radius:12px"
+      src="https://open.spotify.com/embed/playlist/1sa2uDlRWNg0iqDqqNehun?utm_source=generator" 
+      width="100%" height="380" frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+  </div>
+
+  <a href="PORTADA.html" class="back-btn">← Volver</a>
+
+</body>
+</html>

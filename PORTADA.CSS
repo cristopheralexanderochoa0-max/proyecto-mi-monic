@@ -1,0 +1,342 @@
+/* Fondo animado */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #0a0013, #1a0026, #120019);
+    font-family: 'Poppins', sans-serif;
+}
+
+.background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #ff00cc, #3333ff, #ff66cc, #0099ff);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+    filter: blur(80px);
+    opacity: 0.3;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Contenedor principal */
+.container {
+    position: relative;
+    text-align: center;
+    z-index: 10;
+}
+
+/* Título principal */
+.titulo {
+    font-family: 'Sacramento', cursive;
+    font-size: 6rem;
+    letter-spacing: 10px;
+    text-transform: uppercase;
+    animation: fadeIn 2s ease forwards;
+}
+
+/* Colores neón individuales */
+.ale {
+    color: #00bfff;
+    text-shadow: 0 0 15px #00bfff, 0 0 40px #0099ff, 0 0 70px #33ccff;
+    animation: glowBlue 2s infinite alternate;
+}
+
+.monic {
+    color: #ff66cc;
+    text-shadow: 0 0 15px #ff66cc, 0 0 40px #ff33aa, 0 0 70px #ff99cc;
+    animation: glowPink 2s infinite alternate;
+}
+
+.y {
+    color: #ffffffcc;
+    text-shadow: 0 0 15px #fff, 0 0 30px #ff69b4;
+    font-size: 4rem;
+    vertical-align: middle;
+}
+
+/* Animaciones de brillo */
+@keyframes glowBlue {
+    from { text-shadow: 0 0 10px #00bfff, 0 0 20px #0099ff; }
+    to { text-shadow: 0 0 25px #33ccff, 0 0 60px #0099ff; }
+}
+
+@keyframes glowPink {
+    from { text-shadow: 0 0 10px #ff66cc, 0 0 25px #ff33aa; }
+    to { text-shadow: 0 0 30px #ff99cc, 0 0 60px #ff33aa; }
+}
+
+/* Subtítulo */
+.subtitulo {
+    color: #ffd6f9;
+    font-size: 1.4rem;
+    margin-top: 10px;
+    text-shadow: 0 0 10px #ffb6d9;
+    animation: fadeIn 3s ease forwards;
+}
+
+/* Botón */
+.btn {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 15px 40px;
+    font-size: 1.3rem;
+    border: 2px solid #ffb3ec;
+    border-radius: 40px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    letter-spacing: 1px;
+    background: rgba(255, 105, 180, 0.1);
+    box-shadow: 0 0 15px #ff66cc, inset 0 0 10px #ff66cc;
+    transition: 0.3s ease;
+    animation: pulse 3s infinite;
+}
+
+.btn:hover {
+    background: #ff66cc;
+    color: #fff;
+    box-shadow: 0 0 25px #ff66cc, 0 0 60px #ff33aa;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 10px #ff66cc, 0 0 20px #0099ff; }
+    50% { box-shadow: 0 0 25px #ff33aa, 0 0 40px #00bfff; }
+}
+
+/* Corazones flotando */
+.hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: #ff3399;
+    transform: rotate(45deg);
+    animation: float 8s linear infinite;
+    opacity: 0.7;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: #ff3399;
+    border-radius: 50%;
+}
+
+.heart::before { top: -12px; left: 0; }
+.heart::after { left: -12px; top: 0; }
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(45deg); opacity: 0; }
+    20% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+}
+
+/* Posiciones aleatorias de corazones */
+.heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+.heart:nth-child(2) { left: 30%; animation-delay: 2s; }
+.heart:nth-child(3) { left: 50%; animation-delay: 4s; }
+.heart:nth-child(4) { left: 70%; animation-delay: 1s; }
+.heart:nth-child(5) { left: 90%; animation-delay: 3s; }
+/* NAV - estilo neón */
+.neon-nav {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  width: calc(100% - 40px);
+  max-width: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  border-radius: 40px;
+  backdrop-filter: blur(6px);
+  background: linear-gradient(90deg, rgba(255,20,147,0.08), rgba(0,153,255,0.06));
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5), 0 0 20px rgba(255,20,147,0.08);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* marca (brand) */
+.nav-brand .brand {
+  font-family: 'Sacramento', cursive;
+  font-size: 1.2rem;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-brand .brand .amp {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: #ffd6f9;
+  margin: 0 4px;
+  text-shadow: 0 0 8px #fff;
+}
+
+/* links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+.nav-links li a {
+  color: #ffdff6;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 12px;
+  position: relative;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  text-shadow: 0 0 8px rgba(255,255,255,0.06);
+}
+.nav-links li a::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  box-shadow: 0 0 0 rgba(0,0,0,0);
+  transition: box-shadow 0.18s ease;
+  pointer-events: none;
+}
+.nav-links li a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(255, 105, 180, 0.12);
+}
+.nav-links li a:hover::after{
+  box-shadow: inset 0 0 18px rgba(255,20,147,0.12), 0 0 30px rgba(255,102,204,0.08);
+}
+
+/* Colores especiales para Ale y Monic (si deseas usar en enlaces específicos) */
+.nav-links li a.ale { color: #bff0ff; text-shadow: 0 0 10px #00bfff; }
+.nav-links li a.monic { color: #ffd0ec; text-shadow: 0 0 10px #ff66cc; }
+
+/* HAMBURGER (mobile) using checkbox hack */
+.nav-toggle { display: none; }
+.nav-toggle-label {
+  display: none;
+  width: 40px;
+  height: 30px;
+  cursor: pointer;
+  position: relative;
+}
+.nav-toggle-label span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  margin: 6px 0;
+  background: linear-gradient(90deg,#fff,#ffd6f9);
+  border-radius: 3px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Responsive rules */
+@media (max-width: 880px) {
+  .nav-links { 
+    position: fixed;
+    right: 20px;
+    top: 80px;
+    background: linear-gradient(180deg, rgba(10,0,20,0.8), rgba(20,0,40,0.6));
+    padding: 18px;
+    border-radius: 14px;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.65);
+    transform: translateY(-10px) scale(0.98);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .nav-toggle-label { display: block; }
+  .nav-brand { z-index: 9999; }
+
+  /* Cuando el checkbox esté activo, mostrar menu */
+  .nav-toggle:checked ~ .nav-links {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  /* Hide nav brand padding a bit for mobile */
+  .neon-nav { padding: 8px 12px; }
+}
+
+/* pequeño efecto para que el nav destaque cuando se hace scroll (opcional) */
+body.scrolled .neon-nav {
+  transform: translateX(-50%) translateY(-6px);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.6), 0 0 40px rgba(255,20,147,0.06);
+}
+.music-button {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: linear-gradient(135deg, #ff6ec4, #7873f5);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 50px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  z-index: 9999; /* 👈 esto fuerza que el botón esté encima de todo */
+}
+.music-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+.music-icon {
+  width: 22px;
+  height: 22px;
+  border: 2px solid white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.1);
+}
+
+.play-triangle {
+  width: 0;
+  height: 0;
+  border-left: 8px solid white;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
